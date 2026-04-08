@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>气场财富修炼 - 提升你的吸引力</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(180deg, rgba(245,158,11,0.15) 0%, transparent 100%);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 60px 0 40px;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #7c3aed);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(245,158,11,0.15);
+        }
+        .card .icon { font-size: 3.5rem; margin-bottom: 20px; }
+        .card h3 { font-size: 1.4rem; margin-bottom: 15px; color: #f59e0b; }
+        .card p { color: #aaa; line-height: 1.7; margin-bottom: 20px; }
+        .card .list {
+            list-style: none;
+            padding: 0;
+        }
+        .card .list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card .list li:last-child { border-bottom: none; }
+        .card .list .emoji { font-size: 1.2rem; }
+        
+        .meditation {
+            background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(245,158,11,0.2));
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+        }
+        .meditation h2 { font-size: 2rem; margin-bottom: 20px; }
+        .meditation p { color: #ccc; font-size: 1.1rem; margin-bottom: 30px; }
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245,158,11,0.3), transparent);
+            margin: 40px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: breathe 8s ease-in-out infinite;
+        }
+        .breathing-circle .text {
+            font-size: 1.3rem;
+            color: #f59e0b;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.8); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        .affirmations {
+            background: rgba(255,255,255,0.03);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+        .affirmations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .affirmation {
+            background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(124,58,237,0.1));
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .affirmation:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(124,58,237,0.2));
+        }
+        
+        .luck-tips {
+            background: rgba(245,158,11,0.05);
+            border: 1px solid rgba(245,158,11,0.2);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+        .luck-tips h3 { color: #f59e0b; font-size: 1.4rem; margin-bottom: 25px; }
+        .luck-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .luck-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .luck-item .icon { font-size: 2rem; flex-shrink: 0; }
+        .luck-item h4 { margin-bottom: 8px; }
+        .luck-item p { color: #aaa; font-size: 0.95rem; }
+        
+        .crystals {
+            text-align: center;
+            padding: 60px 0;
+        }
+        .crystal-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .crystal {
+            width: 120px;
+            height: 150px;
+            background: linear-gradient(180deg, rgba(147,51,234,0.3), rgba(59,130,246,0.3));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+        .crystal:hover { transform: scale(1.1) rotate(5deg); }
+        .crystal .emoji { font-size: 2.5rem; }
+        .crystal .name { font-size: 0.9rem; margin-top: 10px; color: #ccc; }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+        }
+        footer a { color: #f59e0b; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>气场与财富修炼</h1>
+        <p class="subtitle">提升你的能量，吸引更好的运气与财富</p>
+    </section>
+    
+    <div class="container">
+        <h2 class="section-title">气场提升</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🧘</div>
+                <h3>内在平静</h3>
+                <p>内心的平静是气场强大的基础。每天给自己一段独处时光。</p>
+                <ul class="list">
+                    <li><span class="emoji">🌅</span> 早起冥想15分钟</li>
+                    <li><span class="emoji">📿</span> 练习深呼吸</li>
+                    <li><span class="emoji">🎵</span> 听舒缓音乐</li>
+                    <li><span class="emoji">📖</span> 阅读正能量书籍</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="icon">👗</div>
+                <h3>形象管理</h3>
+                <p>你的外表是你内心的投射。得体的穿着提升自信。</p>
+                <ul class="list">
+                    <li><span class="emoji">👔</span> 穿着整洁得体</li>
+                    <li><span class="emoji">💼</span> 选择品质服装</li>
+                    <li><span class="emoji">🎨</span> 适合的配色</li>
+                    <li><span class="emoji">✨</span> 保持干净整洁</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="icon">🗣️</div>
+                <h3>语言能量</h3>
+                <p>语言有力量多说正面的话，避免抱怨和消极表达。</p>
+                <ul class="list">
+                    <li><span class="emoji">💬</span> 使用积极语言</li>
+                    <li><span class="emoji">🙏</span> 每天感恩</li>
+                    <li><span class="emoji">🤝</span> 多赞美他人</li>
+                    <li><span class="emoji">📝</span> 记录美好时刻</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2 class="section-title">财富吸引</h2>
+        <div class="luck-tips">
+            <h3>财富能量提升法</h3>
+            <div class="luck-grid">
+                <div class="luck-item">
+                    <span class="icon">💰</span>
+                    <div>
+                        <h4>金钱能量整理</h4>
+                        <p>整理钱包、存钱罐，保持金钱流动通畅</p>
+                    </div>
+                </div>
+                <div class="luck-item">
+                    <span class="icon">🌿</span>
+                    <div>
+                        <h4>招财植物</h4>
+                        <p>绿植招财：绿萝、发财树、富贵竹</p>
+                    </div>
+                </div>
+                <div class="luck-item">
+                    <span class="icon">💎</span>
+                    <div>
+                        <h4>水晶能量</h4>
+                        <p>黄水晶、紫水晶助财运</p>
+                    </div>
+                </div>
+                <div class="luck-item">
+                    <span class="icon">🎋</span>
+                    <div>
+                        <h4>风水布局</h4>
+                        <p>财位放吉祥物，保持明亮</p>
+                    </div>
+                </div>
+                <div class="luck-item">
+                    <span class="icon">📈</span>
+                    <div>
+                        <h4>理财习惯</h4>
+                        <p>记账、存钱、投资自己</p>
+                    </div>
+                </div>
+                <div class="luck-item">
+                    <span class="icon">🤲</span>
+                    <div>
+                        <h4>布施能量</h4>
+                        <p>给予是获得的基础</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">能量冥想</h2>
+        <div class="meditation">
+            <h2>呼吸疗愈</h2>
+            <p>跟随呼吸节奏，放松身心，提升能量</p>
+            <div class="breathing-circle">
+                <span class="text">吸气...</span>
+            </div>
+            <p style="color:#888;font-size:0.9rem;">点击开始冥想</p>
+        </div>
+        
+        <h2 class="section-title">每日肯定语</h2>
+        <div class="affirmations">
+            <div class="affirmations-grid">
+                <div class="affirmation" onclick="speak(this)">我是吸引财富的磁铁</div>
+                <div class="affirmation" onclick="speak(this)">我值得拥有美好的一切</div>
+                <div class="affirmation" onclick="speak(this)">金钱源源不断地流向我</div>
+                <div class="affirmation" onclick="speak(this)">我散发着正能量</div>
+                <div class="affirmation" onclick="speak(this)">我感恩每一天的收获</div>
+                <div class="affirmation" onclick="speak(this)">我是一个有价值的人</div>
+                <div class="affirmation" onclick="speak(this)">我的生活越来越美好</div>
+                <div class="affirmation" onclick="speak(this)">我值得被爱和尊重</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">能量水晶</h2>
+        <div class="crystals">
+            <div class="crystal-grid">
+                <div class="crystal">
+                    <span class="emoji">💛</span>
+                    <span class="name">黄水晶<br>财富</span>
+                </div>
+                <div class="crystal">
+                    <span class="emoji">💜</span>
+                    <span class="name">紫水晶<br>智慧</span>
+                </div>
+                <div class="crystal">
+                    <span class="emoji">💙</span>
+                    <span class="name">蓝月光<br>平静</span>
+                </div>
+                <div class="crystal">
+                    <span class="emoji">🩷</span>
+                    <span class="name">粉水晶<br>爱情</span>
+                </div>
+                <div class="crystal">
+                    <span class="emoji">💚</span>
+                    <span class="name">绿幽灵<br>事业</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>气场与财富修炼 · 吸引力法则</p>
+        <p>© 2026 | <a href="https://github.com/lxztry">访问开发者</a></p>
+    </footer>
+    
+    <script>
+        let isBreathing = false;
+        const breathingCircle = document.querySelector('.breathing-circle');
+        const breathingText = document.querySelector('.breathing-circle .text');
+        
+        const phases = [
+            { text: '吸气...', duration: 4000 },
+            { text: '屏息...', duration: 4000 },
+            { text: '呼气...', duration: 4000 },
+        ];
+        
+        let currentPhase = 0;
+        
+        function runBreathing() {
+            if (!isBreathing) return;
+            
+            const phase = phases[currentPhase];
+            breathingText.textContent = phase.text;
+            
+            setTimeout(() => {
+                currentPhase = (currentPhase + 1) % phases.length;
+                if (isBreathing) runBreathing();
+            }, phase.duration);
+        }
+        
+        breathingCircle.addEventListener('click', () => {
+            isBreathing = !isBreathing;
+            if (isBreathing) {
+                runBreathing();
+            }
+        });
+        
+        function speak(el) {
+            const text = el.textContent;
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.9;
+                speechSynthesis.speak(utterance);
+            }
+        }
+    </script>
+</body>
+</html>
